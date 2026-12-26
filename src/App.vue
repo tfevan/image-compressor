@@ -1,0 +1,23 @@
+<script setup lang="ts">
+import AppFooter from '@/components/layout/AppFooter.vue'
+import AppHeader from '@/components/layout/AppHeader.vue'
+import FeaturesSection from '@/components/sections/FeaturesSection.vue'
+import HeroSection from '@/components/sections/HeroSection.vue'
+import DropZone from '@/components/upload/DropZone.vue'
+</script>
+
+<template>
+  <div class="relative isolate overflow-hidden">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-48 left-1/2 -z-10 h-[32rem] w-[48rem] -translate-x-1/2 rounded-full bg-brand-500/20 blur-3xl"
+    />
+    <AppHeader />
+    <main class="mx-auto max-w-5xl px-5">
+      <HeroSection />
+      <DropZone />
+      <FeaturesSection />
+    </main>
+    <AppFooter />
+  </div>
+</template>
