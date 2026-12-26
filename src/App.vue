@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import ImageCompressor from '@/components/compressor/ImageCompressor.vue'
 import AppFooter from '@/components/layout/AppFooter.vue'
 import AppHeader from '@/components/layout/AppHeader.vue'
 import FeaturesSection from '@/components/sections/FeaturesSection.vue'
 import HeroSection from '@/components/sections/HeroSection.vue'
-import DropZone from '@/components/upload/DropZone.vue'
 </script>
 
 <template>
@@ -15,7 +15,7 @@ import DropZone from '@/components/upload/DropZone.vue'
     <AppHeader />
     <main class="mx-auto max-w-5xl px-5">
       <HeroSection />
-      <DropZone />
+      <ImageCompressor />
       <FeaturesSection />
     </main>
     <AppFooter />
