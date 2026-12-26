@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { ref, useTemplateRef } from 'vue'
-
-const ACCEPTED_TYPES: readonly string[] = ['image/jpeg', 'image/png', 'image/webp']
+import { onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
+import { ACCEPTED_TYPES, isSupportedType } from '@/utils/image'
 
 const emit = defineEmits<{ select: [files: File[]] }>()
 
@@ -11,10 +10,10 @@ const message = ref('')
 
 /** Keep only supported images and notify the parent. */
 function handleFiles(list: FileList | null | undefined): void {
-  const files = Array.from(list ?? []).filter((file) => ACCEPTED_TYPES.includes(file.type))
+  const files = Array.from(list ?? []).filter((file) => isSupportedType(file.type))
 
   message.value = files.length
-    ? `${files.length} image(s) selected`
+    ? `${files.length} image(s) added`
     : 'Please choose JPG, PNG or WebP images'
 
   if (files.length) emit('select', files)
@@ -38,6 +37,28 @@ function onDragLeave(event: DragEvent): void {
   const zone = event.currentTarget as HTMLElement
   if (!zone.contains(event.relatedTarget as Node | null)) isDragging.value = false
 }
+
+/** Add images pasted from the clipboard. */
+function onPaste(event: ClipboardEvent): void {
+  if (event.clipboardData?.files.length) handleFiles(event.clipboardData.files)
+}
+
+/** Stop the browser from opening files dropped outside the zone. */
+function preventFileOpen(event: DragEvent): void {
+  if (event.dataTransfer?.types.includes('Files')) event.preventDefault()
+}
+
+onMounted(() => {
+  window.addEventListener('paste', onPaste)
+  window.addEventListener('dragover', preventFileOpen)
+  window.addEventListener('drop', preventFileOpen)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('paste', onPaste)
+  window.removeEventListener('dragover', preventFileOpen)
+  window.removeEventListener('drop', preventFileOpen)
+})
 </script>
 
 <template>
@@ -69,7 +90,9 @@ function onDragLeave(event: DragEvent): void {
       </svg>
     </div>
     <h2 class="mt-5 text-xl font-bold">Drag & drop your images</h2>
-    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">JPG, PNG or WebP</p>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      JPG, PNG or WebP · You can also paste
+    </p>
     <button
       type="button"
       class="mt-6 cursor-pointer rounded-xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
