@@ -54,7 +54,7 @@ const compared = computed(() => items.value.find((item) => item.id === compareId
         </div>
       </div>
 
-      <ul class="space-y-3">
+      <TransitionGroup tag="ul" name="list" class="space-y-3">
         <ImageCard
           v-for="item in items"
           :key="item.id"
@@ -63,7 +63,7 @@ const compared = computed(() => items.value.find((item) => item.id === compareId
           @download="downloadItem(item)"
           @remove="removeItem(item.id)"
         />
-      </ul>
+      </TransitionGroup>
     </template>
 
     <CompareModal

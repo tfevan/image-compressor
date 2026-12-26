@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
-import { ACCEPTED_TYPES, isSupportedType } from '@/utils/image'
+import { ACCEPTED_TYPES, partitionFiles } from '@/utils/image'
 
 const emit = defineEmits<{ select: [files: File[]] }>()
 
@@ -8,15 +8,16 @@ const input = useTemplateRef<HTMLInputElement>('input')
 const isDragging = ref(false)
 const message = ref('')
 
-/** Keep only supported images and notify the parent. */
+/** Keep only usable images and notify the parent. */
 function handleFiles(list: FileList | null | undefined): void {
-  const files = Array.from(list ?? []).filter((file) => isSupportedType(file.type))
+  const { accepted, rejected } = partitionFiles(Array.from(list ?? []))
+  const parts: string[] = []
 
-  message.value = files.length
-    ? `${files.length} image(s) added`
-    : 'Please choose JPG, PNG or WebP images'
+  if (accepted.length) parts.push(`${accepted.length} image(s) added`)
+  if (rejected.length) parts.push(`${rejected.length} skipped (JPG, PNG or WebP, max 50 MB)`)
 
-  if (files.length) emit('select', files)
+  message.value = parts.join(' · ')
+  if (accepted.length) emit('select', accepted)
 }
 
 /** Handle files dropped on the zone. */

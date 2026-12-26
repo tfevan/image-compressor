@@ -1,6 +1,7 @@
 import type { ImageMimeType } from '@/types/image'
 
 export const ACCEPTED_TYPES: readonly ImageMimeType[] = ['image/jpeg', 'image/png', 'image/webp']
+export const MAX_FILE_BYTES = 50 * 1024 * 1024
 
 const EXTENSIONS: Record<ImageMimeType, string> = {
   'image/jpeg': 'jpg',
@@ -11,6 +12,19 @@ const EXTENSIONS: Record<ImageMimeType, string> = {
 /** Check whether a MIME type can be compressed. */
 export function isSupportedType(type: string): type is ImageMimeType {
   return (ACCEPTED_TYPES as readonly string[]).includes(type)
+}
+
+/** Split files into usable images and rejected ones. */
+export function partitionFiles(files: readonly File[]): { accepted: File[]; rejected: File[] } {
+  const accepted: File[] = []
+  const rejected: File[] = []
+
+  for (const file of files) {
+    const isUsable = isSupportedType(file.type) && file.size <= MAX_FILE_BYTES
+    ;(isUsable ? accepted : rejected).push(file)
+  }
+
+  return { accepted, rejected }
 }
 
 /** Scale dimensions down so the longest side fits the limit. */

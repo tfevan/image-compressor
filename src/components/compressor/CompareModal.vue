@@ -28,7 +28,9 @@ onMounted(() => dialog.value?.showModal())
       </button>
     </div>
 
-    <div class="relative mx-auto w-fit select-none">
+    <div
+      class="relative mx-auto w-fit select-none has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-brand-500"
+    >
       <img :src="afterUrl" alt="Compressed image" class="block max-h-[70vh] max-w-full" />
       <img
         :src="beforeUrl"
