@@ -3,7 +3,7 @@ import prettier from '@vue/eslint-config-prettier'
 import pluginVue from 'eslint-plugin-vue'
 
 export default defineConfigWithVueTs(
-  { ignores: ['dist/**'] },
+  { ignores: ['dist/**', 'dist-ssr/**'] },
   pluginVue.configs['flat/recommended'],
   vueTsConfigs.recommended,
   prettier,
