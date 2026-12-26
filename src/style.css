@@ -42,3 +42,14 @@
     scroll-behavior: auto !important;
   }
 }
+
+button:not(:disabled),
+select,
+summary,
+input[type='file']::file-selector-button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}

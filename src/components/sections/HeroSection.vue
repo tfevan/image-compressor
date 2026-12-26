@@ -12,7 +12,7 @@
       </span>
     </h1>
     <p class="mx-auto mt-5 max-w-xl text-lg text-pretty text-slate-600 dark:text-slate-400">
-      Compress JPG, PNG and WebP files in seconds, with full control over quality and size.
+      A free online image compressor for JPG, PNG and WebP, with full control over quality and size.
     </p>
   </section>
 </template>

@@ -4,6 +4,7 @@ import AppFooter from '@/components/layout/AppFooter.vue'
 import AppHeader from '@/components/layout/AppHeader.vue'
 import FeaturesSection from '@/components/sections/FeaturesSection.vue'
 import HeroSection from '@/components/sections/HeroSection.vue'
+import GuideSection from '@/components/sections/GuideSection.vue'
 </script>
 
 <template>
@@ -23,6 +24,7 @@ import HeroSection from '@/components/sections/HeroSection.vue'
       <HeroSection />
       <ImageCompressor />
       <FeaturesSection />
+      <GuideSection />
     </main>
     <AppFooter />
   </div>
